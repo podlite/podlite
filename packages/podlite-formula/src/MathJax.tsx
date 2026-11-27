@@ -112,21 +112,32 @@ export function useTexSVG({
 
   useEffect(() => {
     let cancelled = false
+    // the mark is set by a pass that was not cancelled, once its result is in place
+    let gotEngine = false
     async function setMathJaxHTML() {
       if (settled.current === latex) return
       const found = await engineFor('svg', state)
       if (cancelled || found === 'wait') return
-      settled.current = latex
-      if (found === 'fail') return setFailedOn(latex)
+      if (found === 'fail') {
+        settled.current = latex
+        return setFailedOn(latex)
+      }
+      gotEngine = true
       setIsLoading(true)
       const mathJaxElement: HTMLElement = await found.tex2svgPromise(latex)
-      if (!cancelled) setHtml(mathJaxElement)
+      if (cancelled) return
+      settled.current = latex
+      setFailedOn(null)
+      setHtml(mathJaxElement)
     }
 
     setMathJaxHTML()
       .catch(e => {
         reportFailure(latex, e)
-        if (!cancelled) setFailedOn(latex)
+        if (cancelled) return
+        // a failed lookup of the engine is tried again on the next change of the script
+        if (gotEngine) settled.current = latex
+        setFailedOn(latex)
       })
       .finally(() => {
         if (!cancelled) setIsLoading(false)
@@ -219,17 +230,24 @@ export function useTexChtml({
 
   useEffect(() => {
     let cancelled = false
+    // the mark is set by a pass that was not cancelled, once its result is in place
+    let gotEngine = false
     async function setMathJaxHTML() {
       if (settled.current === latex) return
       const found = await engineFor('chtml', state)
       if (cancelled || found === 'wait') return
-      settled.current = latex
-      if (found === 'fail') return setFailedOn(latex)
+      if (found === 'fail') {
+        settled.current = latex
+        return setFailedOn(latex)
+      }
+      gotEngine = true
       setIsLoading(true)
       let produced = false
       await typeset(() => {
         if (cancelled) return
         setHtml(found.tex2chtml(latex, { display: !inline }))
+        settled.current = latex
+        setFailedOn(null)
         produced = true
       }).catch(e => {
         if (!produced) throw e
@@ -239,7 +257,10 @@ export function useTexChtml({
     setMathJaxHTML()
       .catch(e => {
         reportFailure(latex, e)
-        if (!cancelled) setFailedOn(latex)
+        if (cancelled) return
+        // a failed lookup of the engine is tried again on the next change of the script
+        if (gotEngine) settled.current = latex
+        setFailedOn(latex)
       })
       .finally(() => {
         if (!cancelled) setIsLoading(false)

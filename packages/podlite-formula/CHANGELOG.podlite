@@ -2,6 +2,8 @@
 
 =head1 Upcoming
 
+=item a formula is drawn when the MathJax script finishes loading while the formula waits for MathJax, and a formula drawn after a failure in the same place no longer shows its source
+
 =head1 0.0.65
 
 =item React 19 is accepted as a peer: C<react> and C<react-dom> are C<^16.0.0 || ^17.0.0 || ^18 || ^19>
