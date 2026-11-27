@@ -346,6 +346,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -456,6 +459,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "sourceFormat": {
                     "const": "markdown",
@@ -702,6 +708,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -786,6 +795,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "sourceFormat": {
                     "const": "markdown",
                     "type": "string"
@@ -866,6 +878,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "set": {
                     "type": "array",
@@ -950,6 +965,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -1020,6 +1038,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "set": {
                     "type": "array",
@@ -1092,6 +1113,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -1162,6 +1186,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "set": {
                     "type": "array",
@@ -1234,6 +1261,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -1304,6 +1334,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "set": {
                     "type": "array",
@@ -1385,6 +1418,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -1457,6 +1493,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -1527,6 +1566,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "set": {
                     "type": "array",
@@ -2068,6 +2110,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "sourceFormat": {
                     "const": "markdown",
                     "type": "string"
@@ -2138,6 +2183,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "sourceFormat": {
                     "const": "markdown",
@@ -2296,6 +2344,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "sourceFormat": {
                     "const": "markdown",
@@ -2516,6 +2567,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -2642,6 +2696,9 @@
                 "guarded": {
                     "type": "boolean"
                 },
+                "written": {
+                    "type": "string"
+                },
                 "set": {
                     "type": "array",
                     "items": {
@@ -2750,6 +2807,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "sourceFormat": {
                     "const": "markdown",
@@ -2865,6 +2925,9 @@
                 },
                 "guarded": {
                     "type": "boolean"
+                },
+                "written": {
+                    "type": "string"
                 },
                 "sourceFormat": {
                     "const": "markdown",

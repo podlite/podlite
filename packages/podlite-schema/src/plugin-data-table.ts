@@ -212,13 +212,15 @@ function processDataTable(node, tree, report) {
 export default (opt = {}) =>
   tree => {
     const report = makeTableReport(opt)
+    // the table is drawn as a table, and a selector finds it by the name the author wrote
+    const written = built => (built && typeof built === 'object' ? { ...built, written: 'data-table' } : built)
     const transformer = makeTransformer({
       'data-table': node => {
         try {
-          return processDataTable(node, tree, report)
+          return written(processDataTable(node, tree, report))
         } catch (err) {
           report('table-source-unreadable', (err as Error).message, node)
-          return { ...node, name: 'table', content: [] }
+          return written({ ...node, name: 'table', content: [] })
         }
       },
     })

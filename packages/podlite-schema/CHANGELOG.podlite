@@ -2,6 +2,8 @@
 
 =head1 Upcoming
 
+=item a selector finds a C<=data-table> by C<data-table>, and C<table> and C<code> no longer find it: the processed node keeps the name C<table> for the renderers and carries the name its author wrote in the new optional field C<written>; C<=config> reaches it as before
+
 =head1 0.1.0
 
 =item a C<=picture> block holds an image only when its C<:src> is a non-empty string: its C<content> is C<[Image, BlockCaption?]>, C<[BlockCaption]> or C<[]>, and a caption of several paragraphs holds them as C<para> nodes; Markdown writes such a caption as paragraphs and a picture without a source as its caption; the code reading plugin leaves the body of a picture to the picture plugin, also under C<:allow>

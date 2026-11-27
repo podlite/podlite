@@ -512,6 +512,9 @@ export interface Block extends SourceFormatMark {
   // set where the cover is declared and copied onto everything below it, so
   // content lifted out of the block still renders covered
   guarded?: boolean
+  // the name the author wrote, where the tree names the block otherwise: a
+  // =data-table is drawn as a table and found by its own name
+  written?: string
   // on =include: the =set assignments written before it, for the block its
   // resolved content brings
   set?: ConfigItem[]

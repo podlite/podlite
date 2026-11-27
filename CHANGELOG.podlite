@@ -2,6 +2,10 @@
 
 =head1 Upcoming
 
+=head2 Migration
+
+=item A selector names a C<=data-table> by C<data-table>; C<table> no longer finds data tables, and C<code> no longer finds the text a data table falls back to. Write C<table, data-table> to find both.
+
 =head1 0.1.0
 
 

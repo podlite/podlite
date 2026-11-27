@@ -173,7 +173,7 @@ head1, head2, head3
     text: `=for toc :caption('List of media')
 picture, Mermaid
 =for toc :caption('List of tables')
-table
+table, data-table
 
 `,
   },

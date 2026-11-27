@@ -14,7 +14,7 @@ import { isSemanticBlock } from './makeTransformer'
 // para node is the text of the block around it, an explicit =para or a heading.
 const IMPLICIT_HOLDERS = new Set(['root', 'pod', 'item', 'defn', 'nested', 'test', 'cell'])
 
-export type Walked = { type?: string; name?: string; content?: unknown; text?: unknown }
+export type Walked = { type?: string; name?: string; written?: string; content?: unknown; text?: unknown }
 
 // A node outside any block is in the document, and a document is a pod.
 const holdsImplicit = (holder: Walked | undefined): boolean =>
@@ -62,7 +62,8 @@ export const isDirectiveNode = (node: Walked): boolean => node.type === 'block' 
 =head2 blockNameOf
 
 The name of the block a node stands for: the name of a block written with a
-directive, C<para> or C<code> for one written without, C<ambient> for text
+directive, the one the author wrote where the tree names it otherwise (a
+C<=data-table> drawn as a table), C<para> or C<code> for one written without, C<ambient> for text
 outside any block in the default mode, none for a directive and for anything
 else.
 C<holder> is the block whose content holds the node; none means the document.
@@ -73,7 +74,7 @@ of a C<=defn> is its heading, not a paragraph.
 =end pod
 */
 export const blockNameOf = (node: Walked, holder: Walked | undefined): string | undefined => {
-  if (node.type === 'block') return isWrapper(node) || isDirectiveNode(node) ? undefined : node.name
+  if (node.type === 'block') return isWrapper(node) || isDirectiveNode(node) ? undefined : node.written ?? node.name
   if (node.type === 'code') return 'code'
   // blank lines outside any block are not material
   if (node.type === 'ambient') return String(node.text ?? '').trim() === '' ? undefined : 'ambient'
