@@ -82,6 +82,9 @@ type Isolated = {
   load: (script: HTMLScriptElement) => Promise<void>
   fail: (script: HTMLScriptElement) => Promise<void>
 }
+// the roots of isolated cases, unmounted by clearPage before the page is emptied
+const isolatedRoots: (() => void)[] = []
+
 export const isolated = (): Isolated => {
   const box: Omit<Isolated, 'mount' | 'settle' | 'runEngineOnly' | 'load' | 'fail'>[] = []
   let createRoot: typeof import('react-dom/client').createRoot = () => {
@@ -102,6 +105,7 @@ export const isolated = (): Isolated => {
     document.body.appendChild(host)
     const root = createRoot(host)
     f.act(() => root.render(element))
+    isolatedRoots.push(() => f.act(() => root.unmount()))
     return { host, rerender: (next: React.ReactElement) => f.act(() => root.render(next)) }
   }
   const settle = async (until: () => boolean, what: string) => {
@@ -132,6 +136,7 @@ export const isolated = (): Isolated => {
 
 // the page goes back to having no MathJax at all
 export const clearPage = () => {
+  isolatedRoots.splice(0).forEach(unmount => unmount())
   document.body.innerHTML = ''
   scripts().forEach(script => script.remove())
   Reflect.deleteProperty(window, 'MathJax')
