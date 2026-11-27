@@ -25,6 +25,8 @@ import {
   SuggestionContext,
   inAttributeZone,
   attributeNamesInDocument,
+  openableLinkAt,
+  linkTextOf,
 } from './podliteMarkdown'
 import { ATTRIBUTE_NAMES } from '@podlite/schema'
 import { podliteDecorations } from './podliteDecorations'
@@ -773,17 +775,16 @@ function PodliteEditorInternal(
           const target = event.target as HTMLElement | null
           if (!target) return
 
-          const el = target.closest('.cm-clickable-link') as HTMLElement | null
-          if (!el) return
+          if (!target.closest('.cm-clickable-link')) return
 
           const modPressed = event.metaKey || event.ctrlKey
           if (!modPressed) return
 
-          const from = view.posAtDOM(el, 0)
-          const to = view.posAtDOM(el, el.childNodes.length)
-          const text = view.state.doc.sliceString(from, to).trim()
+          // the mark is split by every colour inside the link, so the link is taken from the tree
+          const link = openableLinkAt(view.state, view.posAtDOM(target, 0))
+          if (!link) return
 
-          onOpenLinkRef.current?.(text)
+          onOpenLinkRef.current?.(linkTextOf(link, view.state))
 
           event.preventDefault()
           event.stopPropagation()

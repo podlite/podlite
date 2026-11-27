@@ -3,12 +3,13 @@ import { ensureSyntaxTree, LanguageDescription, LanguageSupport, ParseContext, s
 import { languages } from '@codemirror/language-data'
 import { styleTags, tags as t } from '@lezer/highlight'
 import { parseMixed } from '@lezer/common'
-import type { Parser } from '@lezer/common'
+import type { Parser, SyntaxNode } from '@lezer/common'
 import { parser as mdParser } from '@lezer/markdown'
 import { isVerbatimBlock } from '@podlite/schema'
 import { isStandardName, nodeForName } from './blockNameClass'
 import { selectorLanguage } from './selectorLanguage'
-import type { EditorState, Extension } from '@codemirror/state'
+import { RangeSetBuilder, type EditorState, type Extension } from '@codemirror/state'
+import { Decoration, type DecorationSet, type EditorView, ViewPlugin, type ViewUpdate } from '@codemirror/view'
 
 const directiveRe = /^=([A-Za-z][\w-]*)(.*)$/
 // a directive may go on over the next lines, each opened by a bare `=`
@@ -538,5 +539,80 @@ export const podliteTreeLang = (codeLanguages: any = languages): Extension => {
       }),
     ],
   })
-  return own
+  return [own, podliteLinkMarks()]
 }
+
+// the content of C<> is verbatim and V<> turns codes off, so a link written there is text
+const LITERAL_CODES = new Set(['PodCodeC', 'PodCodeV'])
+
+const bodyOf = (node: SyntaxNode, state: EditorState): { from: number; text: string } | null => {
+  const open = node.firstChild
+  const close = node.lastChild
+  if (!open || !close || close.from < open.to) return null
+  return { from: open.to, text: state.doc.sliceString(open.to, close.from) }
+}
+
+// a link a click opens: an L<> code outside literal text, with an address that is not blank
+export const openableLink = (node: SyntaxNode, state: EditorState): boolean => {
+  if (node.name !== 'PodCodeL') return false
+  for (let up = node.parent; up; up = up.parent) if (LITERAL_CODES.has(up.name)) return false
+  const target = node.getChild('PodCodeTarget')
+  const address = target ? state.doc.sliceString(target.from, target.to) : bodyOf(node, state)?.text
+  return !!address?.trim()
+}
+
+export const openableLinkAt = (state: EditorState, pos: number): SyntaxNode | null => {
+  for (let node: SyntaxNode | null = syntaxTree(state).resolveInner(pos, 1); node; node = node.parent)
+    if (openableLink(node, state)) return node
+  return null
+}
+
+// what is handed to the application: the body of the code, the way it reads the address after the first bar;
+// a bar inside a code nested in the text comes before the real one, so then only the address goes, after a bar
+export const linkTextOf = (node: SyntaxNode, state: EditorState): string => {
+  const body = bodyOf(node, state)
+  if (!body) return ''
+  const target = node.getChild('PodCodeTarget')
+  const firstBar = body.text.indexOf('|')
+  if (target && firstBar !== -1 && body.from + firstBar < target.from - 1)
+    return '|' + state.doc.sliceString(target.from, target.to).trim()
+  return body.text.trim()
+}
+
+const clickableLink = Decoration.mark({ class: 'cm-clickable-link' })
+
+const linkMarks = (view: EditorView): DecorationSet => {
+  const tree = syntaxTree(view.state)
+  const found = new Map<string, [number, number]>()
+  for (const { from, to } of view.visibleRanges)
+    tree.iterate({
+      from,
+      to,
+      enter: node => {
+        // a link that crosses a fold touches two visible ranges and is marked once
+        if (node.name === 'PodCodeL' && openableLink(node.node, view.state))
+          found.set(`${node.from}:${node.to}`, [node.from, node.to])
+      },
+    })
+  const builder = new RangeSetBuilder<Decoration>()
+  for (const [from, to] of [...found.values()].sort((a, b) => a[0] - b[0] || b[1] - a[1]))
+    builder.add(from, to, clickableLink)
+  return builder.finish()
+}
+
+// the class a modified click on a link looks for; the parse of a long document arrives in parts,
+// so a new tree is a reason to mark again as well
+export const podliteLinkMarks = () =>
+  ViewPlugin.fromClass(
+    class {
+      decorations: DecorationSet
+      constructor(view: EditorView) {
+        this.decorations = linkMarks(view)
+      }
+      update(update: ViewUpdate) {
+        if (update.docChanged || update.viewportChanged || syntaxTree(update.state) !== syntaxTree(update.startState))
+          this.decorations = linkMarks(update.view)
+      }
+    },
+    { decorations: v => v.decorations },
+  )
