@@ -28,6 +28,8 @@ Reflect.set(Range.prototype, 'getBoundingClientRect', () => ({
   width: 0,
   height: 0,
 }))
+// the preview follows the editor's scroll, which jsdom does not implement
+Reflect.set(Element.prototype, 'scrollTo', () => {})
 
 const CLICKABLE = 'cm-clickable-link'
 
