@@ -2,6 +2,8 @@
 
 =head1 Upcoming
 
+=head1 0.2.0
+
 =item a selector finds a C<=data-table> by C<data-table>, and C<table> and C<code> no longer find it: the processed node keeps the name C<table> for the renderers and carries the name its author wrote in the new optional field C<written>; C<=config> reaches it as before
 
 =head1 0.1.0

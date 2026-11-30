@@ -2,9 +2,22 @@
 
 =head1 Upcoming
 
-=head2 Migration
+=head1 0.2.0
 
-=item A selector names a C<=data-table> by C<data-table>; C<table> no longer finds data tables, and C<code> no longer finds the text a data table falls back to. Write C<table, data-table> to find both.
+
+=head2 @podlite/editor-react
+
+=item Cmd- or Ctrl-click on an C<L<>> link in the editor hands the link to C<onOpenLink> again; a link inside C<C<>> or C<V<>> and a link with no address are left alone
+
+=item the completion of a list of tables selects C<table, data-table>
+
+=head2 @podlite/formula
+
+=item a formula is drawn when the MathJax script finishes loading while the formula waits for MathJax, and a formula drawn after a failure in the same place no longer shows its source
+
+=head2 @podlite/schema
+
+=item a selector finds a C<=data-table> by C<data-table>, and C<table> and C<code> no longer find it: the processed node keeps the name C<table> for the renderers and carries the name its author wrote in the new optional field C<written>; C<=config> reaches it as before
 
 =head1 0.1.0
 
